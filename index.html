@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine 💌</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@300;400;600;700&family=Quicksand:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #feb47b 0%, #ff7e5f 100%);
+            --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+            --accent-color: #ff4d6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        /* Floating Background Hearts */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            font-size: 20px;
+            animation: floatUp 15s infinite linear;
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+        
+        /* Slide Card */
+        .slide-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            padding: 50px 35px;
+            box-shadow: 0 25px 50px -12px rgba(255, 77, 109, 0.25);
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        /* Slide Content */
+        .slide-content {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            width: 100%;
+        }
+        
+        .slide-content.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        /* Typography */
+        .slide-number {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.8rem;
+            color: #ff8fa3;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 30px;
+        }
+
+        h2.valentine-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .message-highlight {
+            color: var(--accent-color);
+            font-weight: 700;
+            background: rgba(255, 77, 109, 0.1);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+        
+        /* Emoji Decorations */
+        .emoji-deco {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #ff7e5f;
+            border: 2px solid #ffefef;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: #fff1f2;
+            border-radius: 30px 30px 0 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-heart-mini {
+            position: fixed;
+            pointer-events: none;
+            animation: fly 3s ease-out forwards;
+            z-index: 100;
+        }
+        
+        @keyframes fly {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-150px) translateX(20px) rotate(20deg) scale(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="slide-card">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="slide-content active" data-slide="1">
+                <span class="emoji-deco">💌</span>
+                <h2 class="valentine-title">Hi Kamu!</h2>
+                <div class="slide-number">Slide 1 dari 6</div>
+                <p class="message">
+                    <span class="message-highlight">Happy Valentine!</span><br><br>
+                    Maaf ya kalau pesannya telat sampai ke kamu hehe 😅
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="startExperience()">Buka Pesan & Musik 🎶</button>
+                </div>
+            </div>
+            
+            <div class="slide-content" data-slide="2">
+                <span class="emoji-deco">🌸</span>
+                <div class="slide-number">Slide 2 dari 6</div>
+                <p class="message">
+                    Di Valentine kemarin aku belum bisa kasih apa-apa. Aku tahu mungkin kamu sempat berharap ada ucapan, bunga, atau coklat...<br><br>
+                    Maaf ya aku belum bisa kabulin itu, jujur tabungan lagi tiris banget 🥺
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSlide()">Kembali</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Lanjut ✨</button>
+                </div>
+            </div>
+            
+            <div class="slide-content" data-slide="3">
+                <span class="emoji-deco">💭</span>
+                <div class="slide-number">Slide 3 dari 6</div>
+                <p class="message">
+                    Maaf juga kalau akhir-akhir ini aku kurang peka atau agak cuek sejak sibuk kerja dan magang. Sifatku mungkin sedikit berubah karena jarang kasih kabar.<br><br>
+                    Bukan nggak mau ngobrol, tapi kepalaku lagi penuh sama kerjaan 🙏
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSlide()">Kembali</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Lanjut ✨</button>
+                </div>
+            </div>
+            
+            <div class="slide-content" data-slide="4">
+                <span class="emoji-deco">🤝</span>
+                <div class="slide-number">Slide 4 dari 6</div>
+                <p class="message">
+                    Aku sadar aku nggak romantis kayak orang lain yang bisa habiskan waktu bareng di hari Valentine. Aku banyak kurangnya.<br><br>
+                    Tapi, makasih banyak ya kamu masih sabar sama aku. Kamu benar-benar jadi semangatku setiap hari ✨
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSlide()">Kembali</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Lanjut ✨</button>
+                </div>
+            </div>
+            
+            <div class="slide-content" data-slide="5">
+                <span class="emoji-deco">🍽️</span>
+                <div class="slide-number">Slide 5 dari 6</div>
+                <p class="message">
+                    Bulan depan, aku mau ajak kamu ke <span class="message-highlight">Sheo</span>. Kita deeptalk ya pas buka puasa nanti!<br><br>
+                    Tapi kalau kamu nggak bisa juga nggak apa-apa, aku nggak maksa kok 🙏
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSlide()">Kembali</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Lanjut ✨</button>
+                </div>
+            </div>
+            
+            <div class="slide-content" data-slide="6">
+                <span class="emoji-deco">💖</span>
+                <h2 class="valentine-title">Terima Kasih</h2>
+                <div class="slide-number">Final Slide</div>
+                <p class="message">
+                    Sekali lagi, Happy Valentine!<br>
+                    Terima kasih sudah ada di sisiku. 💝
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="restart()">Ulangi</button>
+                    <button class="btn btn-primary" onclick="createBurst()">Kirim Cinta 💕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+        const music = document.getElementById('bgMusic');
+        
+        function startExperience() {
+            music.play().catch(error => console.log("Audio play failed:", error));
+            nextSlide();
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const hearts = ['❤️', '💖', '✨', '🌸', '💕'];
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(p);
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                document.querySelector(`[data-slide="${currentSlide}"]`).classList.remove('active');
+                currentSlide++;
+                document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+                updateProgress();
+                spawnHeart();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                document.querySelector(`[data-slide="${currentSlide}"]`).classList.remove('active');
+                currentSlide--;
+                document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+        
+        function restart() {
+            document.querySelector(`[data-slide="${currentSlide}"]`).classList.remove('active');
+            currentSlide = 1;
+            document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+            updateProgress();
+        }
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart-mini';
+            heart.textContent = '💖';
+            heart.style.left = (Math.random() * 80 + 10) + '%';
+            heart.style.bottom = '20%';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function createBurst() {
+            for(let i=0; i<15; i++) {
+                setTimeout(spawnHeart, i * 100);
+            }
+        }
+        
+        createParticles();
+        updateProgress();
+    </script>
+</body>
+</html>
